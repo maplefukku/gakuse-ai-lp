@@ -1,0 +1,1474 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* gakuse.ai Brand Color System */
+:root {
+  /* Brand Primary Blue - メイン行動色 */
+  --brand-blue-900: #0e0e1b; /* Near-black/navy (背景/ヘッダ) */
+  --brand-blue-800: #1e2c50; /* Deep navy (セクション背景) */
+  --brand-blue-700: #26469a; /* Royal blue (見出し/強調) */
+  --brand-blue-600: #0a85d2; /* Action blue (ボタン/リンク既定) */
+  --brand-blue-400: #62b6ee; /* Hover/フォーカス */
+  --brand-blue-200: #bde6fb; /* 輪郭/タグ薄背景 */
+
+  /* Secondary Indigo - AI/知性のアクセント */
+  --brand-indigo-600: #6c63ff;
+  --brand-indigo-400: #9b91ff;
+  --brand-indigo-200: #d6d2ff;
+
+  /* Accent Cyan - 情報/強調用差し色 */
+  --accent-cyan-500: #00d1ff;
+
+  /* Blue-Gray Neutrals - 青みニュートラル（UIの土台） */
+  --neutral-0: #ffffff;
+  --neutral-50: #f7f9fc;
+  --neutral-100: #eef2f8;
+  --neutral-200: #dce3ee;
+  --neutral-300: #c8d0e0;
+  --neutral-400: #a9b2c6;
+  --neutral-500: #8791a7; /* 無効テキスト */
+  --neutral-600: #677187; /* 二次テキスト */
+  --neutral-700: #4a5367; /* 枠線/アイコン */
+  --neutral-800: #2f3545; /* ダーク面の面色 */
+  --neutral-900: #0e0e1b; /* 共通の最暗 */
+
+  /* System Semantic Colors */
+  --system-success: #1bc47d;
+  --system-warning: #ffc857;
+  --system-danger: #ef476f;
+  --system-info: #0a85d2;
+
+  /* Brand Gradients */
+  --gradient-brand: linear-gradient(135deg, #0a85d2 0%, #6c63ff 60%, #8a4fff 100%);
+  --gradient-hero: radial-gradient(
+    800px 400px at 20% 0%,
+    rgba(10, 133, 210, 0.35) 0%,
+    rgba(108, 99, 255, 0.25) 40%,
+    transparent 70%
+  );
+
+  /* Learning Platform Specific Colors */
+  --learn-primary: #3b82f6;
+  --learn-secondary: #64748b;
+  --learn-accent: #10b981;
+  --learn-success: #059669;
+  --learn-warning: #d97706;
+  --learn-error: #dc2626;
+
+  /* Video Player Colors */
+  --player-bg: #000000;
+  --player-control: #ffffff;
+  --player-progress: #3b82f6;
+
+  /* Semantic Aliases for Easy Use */
+  --color-primary: var(--brand-blue-600);
+  --color-primary-hover: var(--brand-blue-700);
+  --color-primary-light: var(--brand-blue-400);
+  --color-primary-dark: var(--brand-blue-700);
+  --color-primary-darker: var(--brand-blue-800);
+  --color-primary-50: var(--brand-blue-200);
+
+  --color-secondary: var(--brand-indigo-600);
+  --color-accent: var(--accent-cyan-500);
+
+  --color-text-primary: var(--neutral-900);
+  --color-text-secondary: var(--neutral-600);
+  --color-text-tertiary: var(--neutral-500);
+  --color-text-inverse: var(--neutral-0);
+
+  --color-bg-primary: var(--neutral-0);
+  --color-bg-secondary: var(--neutral-50);
+  --color-bg-tertiary: var(--neutral-100);
+
+  --color-border-primary: var(--neutral-200);
+  --color-border-secondary: var(--neutral-300);
+  --color-border-focus: var(--accent-cyan-500);
+
+  --color-surface: var(--neutral-0);
+  --color-surface-elevated: var(--neutral-50);
+
+  /* Mobile-specific Variables */
+  --mobile-header-height: 3.5rem; /* 56px */
+  --mobile-safe-area-top: env(safe-area-inset-top);
+  --mobile-safe-area-bottom: env(safe-area-inset-bottom);
+  --mobile-safe-area-left: env(safe-area-inset-left);
+  --mobile-safe-area-right: env(safe-area-inset-right);
+
+  /* Touch Target Sizes */
+  --touch-target-min: 2.75rem; /* 44px - iOS minimum */
+  --touch-target-comfortable: 3rem; /* 48px - Android minimum */
+  --touch-target-large: 3.5rem; /* 56px - Large comfortable */
+
+  /* Mobile Spacing */
+  --mobile-gutter: 1rem; /* 16px */
+  --mobile-gutter-sm: 0.75rem; /* 12px */
+  --mobile-gutter-xs: 0.5rem; /* 8px */
+
+  /* Mobile Animation Durations */
+  --mobile-transition-fast: 150ms;
+  --mobile-transition-normal: 250ms;
+  --mobile-transition-slow: 350ms;
+
+  /* Mobile Z-index Scale */
+  --mobile-z-dropdown: 1000;
+  --mobile-z-modal: 1100;
+  --mobile-z-notification: 1200;
+  --mobile-z-tooltip: 1300;
+
+  /* === Udemy風カラーパレット === */
+
+  /* Udemy Brand Colors - 正確なブランドカラー */
+  --udemy-purple-primary: #a435f0; /* Udemyのメインパープル */
+  --udemy-purple-hover: #8710d8; /* ホバー時のダークパープル */
+  --udemy-purple-light: #c0a9dd; /* ライトパープル */
+  --udemy-purple-dark: #7c2d8e; /* ダークパープル */
+
+  /* Udemy Secondary Colors */
+  --udemy-orange-accent: #f57224; /* オレンジアクセント */
+  --udemy-green-success: #5cb85c; /* 成功・完了色 */
+  --udemy-red-error: #d9534f; /* エラー色 */
+  --udemy-yellow-warning: #f0ad4e; /* 警告色 */
+  --udemy-blue-info: #5bc0de; /* 情報色 */
+
+  /* Udemy Neutral Palette - グレースケール */
+  --udemy-gray-50: #f8f9fa; /* 最も薄いグレー（背景） */
+  --udemy-gray-100: #f7f8fc; /* 薄いグレー背景 */
+  --udemy-gray-200: #e4e8ed; /* ボーダー色 */
+  --udemy-gray-300: #d1d7dc; /* アクティブボーダー */
+  --udemy-gray-400: #9daabc; /* プレースホルダー */
+  --udemy-gray-500: #6a7381; /* 補助テキスト */
+  --udemy-gray-600: #505763; /* セカンダリテキスト */
+  --udemy-gray-700: #3c4043; /* プライマリテキスト */
+  --udemy-gray-800: #2d2f31; /* ダークテキスト */
+  --udemy-gray-900: #1c1d1f; /* 最も濃いテキスト */
+
+  /* Udemy Semantic Mapping - UI要素別マッピング */
+  --udemy-header-bg: var(--udemy-gray-50);
+  --udemy-nav-text: var(--udemy-gray-700);
+  --udemy-nav-text-hover: var(--udemy-purple-primary);
+
+  --udemy-btn-primary: var(--udemy-purple-primary);
+  --udemy-btn-primary-hover: var(--udemy-purple-hover);
+  --udemy-btn-primary-text: #ffffff;
+  --udemy-btn-secondary: transparent;
+  --udemy-btn-secondary-border: var(--udemy-purple-primary);
+  --udemy-btn-secondary-text: var(--udemy-purple-primary);
+
+  --udemy-text-primary: var(--udemy-gray-900);
+  --udemy-text-secondary: var(--udemy-gray-600);
+  --udemy-text-muted: var(--udemy-gray-500);
+  --udemy-text-inverse: #ffffff;
+
+  --udemy-progress-bg: var(--udemy-gray-200);
+  --udemy-progress-fill: var(--udemy-purple-primary);
+  --udemy-progress-complete: var(--udemy-green-success);
+
+  --udemy-card-bg: #ffffff;
+  --udemy-card-border: var(--udemy-gray-200);
+  --udemy-card-hover-border: var(--udemy-gray-300);
+  --udemy-card-shadow: rgba(0, 0, 0, 0.1);
+
+  --udemy-focus-ring: var(--udemy-purple-primary);
+
+  /* === 学習プラットフォーム専用色 === */
+
+  /* 主要アクション色（ブルー系統） */
+  --learn-primary: var(--brand-blue-600); /* #0a85d2 - 受講ボタン等 */
+  --learn-primary-hover: var(--brand-blue-700); /* #26469a - ホバー状態 */
+  --learn-primary-light: var(--brand-blue-400); /* #62b6ee - 軽いアクセント */
+  --learn-primary-bg: var(--brand-blue-200); /* #bde6fb - 背景色 */
+
+  /* セカンダリ（インディゴ系統） */
+  --learn-secondary: var(--brand-indigo-600); /* #6c63ff - AI機能等 */
+  --learn-secondary-hover: var(--brand-indigo-400); /* #9b91ff */
+  --learn-secondary-bg: var(--brand-indigo-200); /* #d6d2ff */
+
+  /* 学習進捗・成功色（グリーン系統） */
+  --learn-success: var(--system-success); /* #1bc47d - 完了状態 */
+  --learn-success-hover: #159a63; /* ダーク化 */
+  --learn-success-light: #87e8b5; /* ライト化 */
+  --learn-success-bg: #e6f9f0; /* 背景色 */
+
+  /* 警告・注意色（オレンジ系統） */
+  --learn-warning: var(--system-warning); /* #ffc857 - 注意事項 */
+  --learn-warning-hover: #e6b34f;
+  --learn-warning-light: #ffd580;
+  --learn-warning-bg: #fff8e1;
+
+  /* エラー・必須項目（レッド系統） */
+  --learn-error: var(--system-danger); /* #ef476f - エラー表示 */
+  --learn-error-hover: #d73c5f;
+  --learn-error-light: #f47191;
+  --learn-error-bg: #ffebef;
+
+  /* ニュートラル色（学習コンテンツ用） */
+  --learn-content-bg: var(--neutral-0); /* #ffffff - カード背景 */
+  --learn-content-hover: var(--neutral-50); /* #f7f9fc - ホバー背景 */
+  --learn-sidebar-bg: var(--neutral-100); /* #eef2f8 - サイドバー */
+  --learn-border: var(--neutral-200); /* #dce3ee - ボーダー */
+  --learn-border-hover: var(--neutral-300); /* #c8d0e0 - ホバーボーダー */
+
+  /* プログレス・評価色 */
+  --learn-progress-bg: var(--neutral-200); /* #dce3ee - プログレスバー背景 */
+  --learn-progress-fill: var(--learn-primary); /* 進捗バー */
+  --learn-rating-star: #fbbf24; /* 星評価色 */
+  --learn-rating-star-empty: var(--neutral-300); /* 空の星 */
+
+  /* 動画プレイヤー専用色 */
+  --player-bg: #000000; /* プレイヤー背景 */
+  --player-control: #ffffff; /* コントロール色 */
+  --player-control-bg: rgba(0, 0, 0, 0.6); /* コントロール背景 */
+  --player-progress-bg: rgba(255, 255, 255, 0.3); /* 進捗背景 */
+  --player-progress-fill: var(--learn-primary); /* 進捗バー */
+  --player-volume-bg: rgba(255, 255, 255, 0.8); /* ボリューム背景 */
+
+  /* インタラクティブ要素のアニメーション変数 */
+  --learn-transition-fast: 150ms;
+  --learn-transition-normal: 200ms;
+  --learn-transition-slow: 300ms;
+  --learn-bounce-scale: scale(0.95);
+  --learn-hover-lift: translateY(-2px);
+}
+
+/* Base Styles - Vercel Typography */
+@layer base {
+  html {
+    font-feature-settings:
+      'rlig' 1,
+      'calt' 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family:
+      'Inter',
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Typography Scale */
+  .text-xs {
+    font-size: 12px;
+  }
+  .text-sm {
+    font-size: 14px;
+  }
+  .text-base {
+    font-size: 16px;
+  }
+  .text-lg {
+    font-size: 18px;
+  }
+  .text-xl {
+    font-size: 20px;
+  }
+  .text-2xl {
+    font-size: 24px;
+  }
+  .text-3xl {
+    font-size: 30px;
+  }
+
+  /* Mobile-specific Typography Scale */
+  @media (max-width: 640px) {
+    /* Base mobile text - same as chat messages */
+    .text-mobile-xs {
+      font-size: 10px;
+      line-height: 1.3;
+    }
+    .text-mobile-sm {
+      font-size: 11px;
+      line-height: 1.3;
+    }
+    .text-mobile-base {
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .text-mobile-lg {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .text-mobile-xl {
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    .text-mobile-2xl {
+      font-size: 18px;
+      line-height: 1.3;
+    }
+    .text-mobile-3xl {
+      font-size: 20px;
+      line-height: 1.3;
+    }
+
+    /* Override standard classes on mobile */
+    .text-xs {
+      font-size: 10px !important;
+      line-height: 1.3 !important;
+    }
+    .text-sm {
+      font-size: 11px !important;
+      line-height: 1.3 !important;
+    }
+    .text-base {
+      font-size: 13px !important;
+      line-height: 1.4 !important;
+    }
+    .text-lg {
+      font-size: 14px !important;
+      line-height: 1.4 !important;
+    }
+    .text-xl {
+      font-size: 16px !important;
+      line-height: 1.4 !important;
+    }
+    .text-2xl {
+      font-size: 18px !important;
+      line-height: 1.3 !important;
+    }
+    .text-3xl {
+      font-size: 20px !important;
+      line-height: 1.3 !important;
+    }
+  }
+
+  /* Font Weights */
+  .font-light {
+    font-weight: 300;
+  }
+  .font-normal {
+    font-weight: 400;
+  }
+  .font-medium {
+    font-weight: 500;
+  }
+  .font-semibold {
+    font-weight: 600;
+  }
+  .font-bold {
+    font-weight: 700;
+  }
+}
+
+/* Mobile Touch Optimization Utilities */
+@layer components {
+  /* Touch-optimized button base */
+  .btn-touch {
+    @apply min-h-[2.75rem] min-w-[2.75rem] touch-manipulation tap-highlight-transparent select-none;
+    @apply flex items-center justify-center;
+    @apply transition-colors duration-200 ease-out;
+  }
+
+  /* Touch-optimized input base */
+  .input-touch {
+    @apply min-h-[2.75rem] touch-manipulation;
+    @apply transition-colors duration-200 ease-out;
+  }
+
+  /* Mobile-safe scrollable area */
+  .scroll-mobile {
+    @apply touch-pan-y overscroll-contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Mobile card with touch feedback */
+  .card-touch {
+    @apply touch-manipulation tap-highlight-transparent;
+    @apply transition-transform duration-200 ease-out;
+    @apply active:scale-[0.98];
+  }
+
+  /* Mobile modal backdrop */
+  .modal-backdrop-mobile {
+    @apply fixed inset-0 bg-black bg-opacity-50 z-[1100];
+    @apply touch-none;
+    backdrop-filter: blur(4px);
+  }
+
+  /* Mobile safe area padding */
+  .safe-area-inset {
+    padding-top: var(--mobile-safe-area-top);
+    padding-bottom: var(--mobile-safe-area-bottom);
+    padding-left: var(--mobile-safe-area-left);
+    padding-right: var(--mobile-safe-area-right);
+  }
+}
+
+/* Component Styles - Chat & Artifacts */
+@layer components {
+  /* Message Bubble Styles */
+  .message-user {
+    @apply bg-blue-500 text-white rounded-lg p-3 ml-auto max-w-[80%] shadow-sm;
+  }
+
+  .message-assistant {
+    @apply bg-gray-100 text-black rounded-lg p-3 mr-auto max-w-[80%] shadow-sm;
+  }
+
+  .message-system {
+    @apply bg-yellow-50 rounded-lg p-3 text-center text-sm text-yellow-800;
+  }
+
+  /* Artifact Panel Styles */
+  .artifact-panel {
+    @apply bg-white shadow-xl;
+  }
+
+  .artifact-header {
+    @apply p-4 bg-gray-50;
+  }
+
+  .artifact-content {
+    @apply p-6 overflow-y-auto;
+  }
+
+  /* gakuse.ai Button Styles */
+  .btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+    @apply rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200;
+    @apply hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+    border: none;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:focus {
+    ring-color: var(--color-border-focus);
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 1px solid var(--color-border-primary);
+    @apply rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200;
+    @apply hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--color-bg-secondary);
+    border-color: var(--color-primary);
+  }
+
+  .btn-secondary:focus {
+    ring-color: var(--color-border-focus);
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--color-text-secondary);
+    border: none;
+    @apply rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200;
+    @apply hover:bg-opacity-10 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text-primary);
+  }
+
+  .btn-ghost:focus {
+    ring-color: var(--color-border-focus);
+  }
+
+  /* Special CTA Button with Brand Gradient */
+  .btn-cta {
+    background: var(--gradient-brand);
+    color: var(--color-text-inverse);
+    border: none;
+    @apply rounded-lg px-6 py-3 text-base font-semibold transition-all duration-200;
+    @apply hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-cta:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(10, 133, 210, 0.25);
+  }
+
+  .btn-cta:focus {
+    ring-color: var(--color-border-focus);
+  }
+
+  /* gakuse.ai Input Styles */
+  .input-primary {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-primary);
+    color: var(--color-text-primary);
+    @apply w-full px-3 py-2 rounded-lg text-sm transition-all duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-1;
+  }
+
+  .input-primary::placeholder {
+    color: var(--color-text-tertiary);
+  }
+
+  .input-primary:focus {
+    border-color: var(--color-primary);
+    ring-color: var(--color-border-focus);
+    background-color: var(--color-surface-elevated);
+  }
+
+  /* Chat Input Specific */
+  .chat-input {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-primary);
+    color: var(--color-text-primary);
+    @apply resize-none rounded-xl px-4 text-sm transition-all duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-1;
+    /* Remove flex and use proper padding */
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+    line-height: 1.25rem;
+  }
+
+  .chat-input::placeholder {
+    color: var(--color-text-tertiary);
+    line-height: 1.25rem;
+  }
+
+  .chat-input:focus {
+    border-color: var(--color-primary);
+    ring-color: var(--color-border-focus);
+    background-color: var(--color-surface-elevated);
+  }
+
+  /* Badge/Tag Styles */
+  .badge-info {
+    background-color: var(--brand-blue-200);
+    color: var(--brand-blue-700);
+    @apply inline-flex items-center px-2 py-1 rounded-md text-xs font-medium;
+  }
+
+  .badge-success {
+    background-color: #e6f7f1;
+    color: #0d6b4f;
+    @apply inline-flex items-center px-2 py-1 rounded-md text-xs font-medium;
+  }
+
+  .badge-warning {
+    background-color: #fef3d7;
+    color: #b45309;
+    @apply inline-flex items-center px-2 py-1 rounded-md text-xs font-medium;
+  }
+
+  .badge-secondary {
+    background-color: var(--brand-indigo-200);
+    color: var(--brand-indigo-600);
+    @apply inline-flex items-center px-2 py-1 rounded-md text-xs font-medium;
+  }
+
+  /* Card Styles */
+  .card {
+    @apply bg-white rounded-lg shadow-sm;
+  }
+
+  /* gakuse.ai Template Gallery Components */
+  .gakuse-template-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-primary);
+    @apply rounded-lg shadow-sm transition-all duration-200 hover:shadow-md;
+  }
+
+  .gakuse-template-card:hover {
+    border-color: var(--color-border-secondary);
+    transform: translateY(-2px);
+  }
+
+  .gakuse-template-card.selected {
+    border: 2px solid var(--color-primary);
+    background-color: var(--color-surface-elevated);
+    box-shadow: 0 4px 12px rgba(10, 133, 210, 0.15);
+  }
+
+  .gakuse-template-card .preview-overlay {
+    background: linear-gradient(45deg, rgba(10, 133, 210, 0.8), rgba(108, 99, 255, 0.8));
+    @apply opacity-0 transition-opacity duration-200;
+  }
+
+  .gakuse-template-card:hover .preview-overlay {
+    @apply opacity-100;
+  }
+
+  .gakuse-filter-button {
+    color: var(--color-text-secondary);
+    background-color: transparent;
+    border: 1px solid var(--color-border-primary);
+    @apply px-3 py-2 rounded-md text-sm font-medium transition-all duration-200;
+  }
+
+  .gakuse-filter-button:hover {
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text-primary);
+  }
+
+  .gakuse-filter-button.active {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+    border-color: var(--color-primary);
+  }
+
+  .gakuse-filter-button.active:hover {
+    background-color: var(--color-primary-hover);
+  }
+
+  .gakuse-search-input {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-primary);
+    color: var(--color-text-primary);
+    @apply w-full px-4 py-2 rounded-lg text-sm transition-all duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-1;
+  }
+
+  .gakuse-search-input::placeholder {
+    color: var(--color-text-tertiary);
+  }
+
+  .gakuse-search-input:focus {
+    border-color: var(--color-primary);
+    ring-color: var(--color-border-focus);
+    background-color: var(--color-surface-elevated);
+  }
+
+  .gakuse-modal-backdrop {
+    background: rgba(14, 14, 27, 0.5);
+    backdrop-filter: blur(4px);
+    @apply fixed inset-0 z-50 transition-opacity duration-200;
+  }
+
+  .gakuse-modal-content {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-primary);
+    @apply rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-hidden;
+  }
+
+  .gakuse-preview-device-frame {
+    border: 2px solid var(--color-border-primary);
+    background-color: var(--color-surface);
+    @apply rounded-lg shadow-lg transition-all duration-300;
+  }
+
+  .gakuse-preview-device-frame.desktop {
+    @apply w-full h-full;
+  }
+
+  .gakuse-preview-device-frame.tablet {
+    width: 768px;
+    height: 1024px;
+  }
+
+  .gakuse-preview-device-frame.mobile {
+    width: 375px;
+    height: 667px;
+  }
+
+  /* Animation Classes */
+  .fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  .slide-in-right {
+    animation: slideInRight 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .slide-out-right {
+    animation: slideOutRight 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* gakuse.ai Utility Extensions */
+@layer utilities {
+  /* Color Utilities - Semantic Classes */
+  .text-primary {
+    color: var(--color-text-primary);
+  }
+  .text-secondary {
+    color: var(--color-text-secondary);
+  }
+  .text-tertiary {
+    color: var(--color-text-tertiary);
+  }
+  .text-inverse {
+    color: var(--color-text-inverse);
+  }
+  .text-brand {
+    color: var(--color-primary);
+  }
+  .text-accent {
+    color: var(--color-accent);
+  }
+
+  .bg-primary {
+    background-color: var(--color-bg-primary);
+  }
+  .bg-secondary {
+    background-color: var(--color-bg-secondary);
+  }
+  .bg-tertiary {
+    background-color: var(--color-bg-tertiary);
+  }
+  .bg-surface {
+    background-color: var(--color-surface);
+  }
+  .bg-surface-elevated {
+    background-color: var(--color-surface-elevated);
+  }
+  .bg-brand {
+    background-color: var(--color-primary);
+  }
+  .bg-brand-gradient {
+    background: var(--gradient-brand);
+  }
+
+  .border-primary {
+    border-color: var(--color-border-primary);
+  }
+  .border-secondary {
+    border-color: var(--color-border-secondary);
+  }
+  .border-focus {
+    border-color: var(--color-border-focus);
+  }
+  .border-brand {
+    border-color: var(--color-primary);
+  }
+
+  /* Udemy Color Utilities */
+  .bg-udemy-primary {
+    background-color: var(--udemy-btn-primary);
+  }
+  .bg-udemy-primary-hover {
+    background-color: var(--udemy-btn-primary-hover);
+  }
+  .bg-udemy-header {
+    background-color: var(--udemy-header-bg);
+  }
+  .bg-udemy-card {
+    background-color: var(--udemy-card-bg);
+  }
+
+  .text-udemy-primary {
+    color: var(--udemy-text-primary);
+  }
+  .text-udemy-secondary {
+    color: var(--udemy-text-secondary);
+  }
+  .text-udemy-muted {
+    color: var(--udemy-text-muted);
+  }
+  .text-udemy-inverse {
+    color: var(--udemy-text-inverse);
+  }
+
+  .border-udemy-card {
+    border-color: var(--udemy-card-border);
+  }
+  .border-udemy-card-hover {
+    border-color: var(--udemy-card-hover-border);
+  }
+
+  .ring-udemy-primary {
+    --tw-ring-color: var(--udemy-focus-ring);
+  }
+
+  /* Hover State Utilities */
+  .hover\:bg-udemy-primary-hover:hover {
+    background-color: var(--udemy-btn-primary-hover);
+  }
+
+  .hover\:border-udemy-card-hover:hover {
+    border-color: var(--udemy-card-hover-border);
+  }
+
+  .focus\:ring-udemy-primary:focus {
+    --tw-ring-color: var(--udemy-focus-ring);
+  }
+
+  /* Scrollbar Utilities with Brand Colors */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: var(--color-bg-tertiary);
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: var(--color-border-secondary);
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+  }
+
+  /* Layout Utilities */
+  .flex-center {
+    @apply flex items-center justify-center;
+  }
+
+  .flex-between {
+    @apply flex items-center justify-between;
+  }
+
+  /* Text Utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* gakuse.ai Brand Shadow Utilities */
+  .shadow-brand {
+    box-shadow:
+      0 1px 3px rgba(10, 133, 210, 0.1),
+      0 1px 2px rgba(10, 133, 210, 0.06);
+  }
+
+  .shadow-brand-lg {
+    box-shadow:
+      0 10px 25px rgba(10, 133, 210, 0.15),
+      0 4px 10px rgba(10, 133, 210, 0.08);
+  }
+
+  .shadow-brand-xl {
+    box-shadow:
+      0 20px 40px rgba(10, 133, 210, 0.2),
+      0 8px 16px rgba(10, 133, 210, 0.1);
+  }
+
+  /* Interactive States */
+  .hover-lift {
+    @apply transition-transform duration-200;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+  }
+
+  .focus-brand {
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+    --tw-ring-color: var(--color-border-focus);
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Mobile-optimized animations */
+@keyframes slideInFromBottom {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutToBottom {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes mobileScale {
+  0% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes touchFeedback {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Float animation for FeaturesSection */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus Visible for Accessibility */
+.focus-visible:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+/* Animation Utilities */
+@layer utilities {
+  /* Loading dots animation */
+  .animate-bounce-delay-0 {
+    animation: bounce 1s infinite;
+    animation-delay: 0ms;
+  }
+
+  .animate-bounce-delay-150 {
+    animation: bounce 1s infinite;
+    animation-delay: 150ms;
+  }
+
+  .animate-bounce-delay-300 {
+    animation: bounce 1s infinite;
+    animation-delay: 300ms;
+  }
+
+  /* Progress bar animation */
+  .progress-bar {
+    transition: width 0.3s ease-in-out;
+  }
+
+  /* Modal animation */
+  .modal-slide-up {
+    animation: slideInFromBottom var(--mobile-transition-normal) ease-out;
+  }
+
+  .modal-slide-down {
+    animation: slideOutToBottom var(--mobile-transition-normal) ease-in;
+  }
+
+  /* Touch feedback */
+  .touch-scale {
+    transition: transform var(--mobile-transition-fast) ease-out;
+  }
+
+  .touch-scale:active {
+    transform: scale(0.96);
+  }
+}
+
+/* Mobile-specific Grid Systems */
+@layer components {
+  /* 3-column mobile grid for cards */
+  .mobile-grid-3 {
+    @apply grid gap-2;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (min-width: 640px) {
+    .mobile-grid-3 {
+      @apply gap-4;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+  }
+
+  @media (min-width: 768px) {
+    .mobile-grid-3 {
+      @apply gap-6;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+  }
+
+  /* Mobile-optimized card */
+  .mobile-card {
+    @apply bg-surface border border-primary rounded-lg p-3 shadow-sm;
+    @apply transition-all duration-200 hover:shadow-md touch-manipulation;
+    min-height: var(--touch-target-large);
+  }
+
+  @media (max-width: 640px) {
+    .mobile-card {
+      @apply p-2 text-sm;
+      min-height: var(--touch-target-min);
+    }
+  }
+
+  /* Mobile image container */
+  .mobile-img-container {
+    @apply relative overflow-hidden rounded-md;
+    aspect-ratio: 16 / 9;
+  }
+
+  .mobile-img-container img {
+    @apply w-full h-full object-cover;
+  }
+
+  @media (max-width: 640px) {
+    .mobile-img-container {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  /* Performance optimizations */
+  .mobile-optimized {
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+  }
+
+  /* Loading states */
+  .skeleton-loading {
+    @apply animate-pulse bg-gradient-to-r from-gray-200 via-gray-300 to-gray-200;
+    background-size: 200% 200%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  /* Viewport optimization */
+  .viewport-height {
+    height: 100vh;
+    height: 100dvh; /* Dynamic viewport height for mobile browsers */
+  }
+
+  .safe-area-viewport {
+    min-height: 100vh;
+    min-height: calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+
+  /* Enhanced Navigation Link Effects */
+  .nav-link-enhanced {
+    @apply relative text-gray-700 font-medium px-3 py-2 rounded-lg;
+    @apply transition-all duration-300 ease-in-out;
+    @apply hover:text-indigo-600;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nav-link-enhanced::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    transition: all 0.3s ease-in-out;
+    pointer-events: none;
+  }
+
+  .nav-link-enhanced:hover::before {
+    border-color: var(--color-primary);
+    box-shadow:
+      0 0 0 1px var(--color-primary),
+      0 4px 12px rgba(10, 133, 210, 0.15);
+  }
+
+  .nav-link-enhanced::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    transition: all 0.3s ease-in-out;
+    transform: translateX(-50%);
+  }
+
+  .nav-link-enhanced:hover::after {
+    width: calc(100% - 12px);
+  }
+
+  /* Active state for navigation links */
+  .nav-link-enhanced:active {
+    transform: translateY(1px);
+  }
+
+  /* Focus visible for navigation links */
+  .nav-link-enhanced:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+
+  /* CourseCard specific styles */
+  .course-card {
+    @apply relative bg-surface border border-primary rounded-lg transition-all duration-200;
+    @apply hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2;
+    @apply cursor-pointer;
+  }
+
+  .course-card-grid {
+    @apply flex flex-col;
+  }
+
+  .course-card-list {
+    @apply flex flex-row items-start space-x-4;
+  }
+
+  .course-card-mobile {
+    @apply active:scale-95;
+  }
+
+  .course-card:focus {
+    @apply ring-2 ring-offset-2 ring-brand;
+  }
+
+  /* Line clamp utility */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Udemy Component Styles */
+  .udemy-course-card {
+    @apply bg-udemy-card border border-udemy-card rounded-lg shadow-sm;
+    @apply transition-all duration-200 hover:shadow-lg;
+    @apply cursor-pointer;
+  }
+
+  .udemy-course-card:hover {
+    @apply border-udemy-card-hover;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--udemy-card-shadow);
+  }
+
+  .udemy-progress-bar {
+    background-color: var(--udemy-progress-bg);
+    @apply h-1 rounded-full overflow-hidden;
+  }
+
+  .udemy-progress-fill {
+    background-color: var(--udemy-progress-fill);
+    @apply h-full transition-all duration-300 ease-out;
+  }
+
+  .udemy-rating-stars {
+    @apply flex items-center space-x-1;
+  }
+
+  .udemy-rating-star {
+    @apply w-4 h-4 text-yellow-400 fill-current;
+  }
+
+  /* === Udemy風アニメーション === */
+
+  /* カードホバーエフェクト */
+  @keyframes courseCardHover {
+    0% {
+      transform: translateY(0) scale(1);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    100% {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 8px 25px rgba(10, 133, 210, 0.15);
+    }
+  }
+
+  .course-card-udemy-hover:hover {
+    animation: courseCardHover 0.3s ease-out forwards;
+  }
+
+  /* 進捗バーアニメーション */
+  @keyframes progressFill {
+    0% {
+      width: 0%;
+      opacity: 0.7;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  .progress-bar-animated {
+    animation: progressFill 0.8s ease-out;
+  }
+
+  /* 評価星アニメーション */
+  @keyframes starFill {
+    0% {
+      transform: scale(0);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.2);
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .rating-star.filled {
+    animation: starFill 0.3s ease-out;
+  }
+
+  /* プレイボタンアニメーション */
+  @keyframes playButtonPulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(10, 133, 210, 0.4);
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgba(10, 133, 210, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(10, 133, 210, 0);
+    }
+  }
+
+  .play-button-pulse {
+    animation: playButtonPulse 2s infinite;
+  }
+
+  /* === ダッシュボード専用アニメーション === */
+
+  /* フェードインアニメーション（遅延付き） */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  /* カードアニメーション（統計カード用） */
+  @keyframes cardSlideUp {
+    0% {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-card-slide-up {
+    animation: cardSlideUp 0.5s ease-out;
+  }
+
+  /* ストリークカードの炎エフェクト */
+  @keyframes flameFlicker {
+    0%,
+    100% {
+      transform: scale(1) rotate(0deg);
+      opacity: 1;
+    }
+    25% {
+      transform: scale(1.05) rotate(1deg);
+      opacity: 0.9;
+    }
+    50% {
+      transform: scale(0.98) rotate(-1deg);
+      opacity: 0.95;
+    }
+    75% {
+      transform: scale(1.02) rotate(0.5deg);
+      opacity: 0.92;
+    }
+  }
+
+  .flame-flicker {
+    animation: flameFlicker 2s ease-in-out infinite;
+  }
+
+  /* 進捗バーの成長アニメーション */
+  @keyframes progressGrow {
+    0% {
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+    100% {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+  }
+
+  .progress-grow {
+    animation: progressGrow 1s ease-out;
+  }
+
+  /* My Learning Specific Animations */
+  @keyframes statsCardAnimation {
+    0% {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .stats-card-animation {
+    animation: statsCardAnimation 0.6s ease-out;
+  }
+
+  @keyframes courseCardSlideUp {
+    0% {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .course-card-slide-up {
+    animation: courseCardSlideUp 0.5s ease-out;
+  }
+
+  @keyframes enrolledCoursesListFade {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  .enrolled-courses-list-animation {
+    animation: enrolledCoursesListFade 0.4s ease-out;
+  }
+
+  /* チャートアニメーション */
+  @keyframes chartLineGrow {
+    0% {
+      stroke-dashoffset: 100%;
+    }
+    100% {
+      stroke-dashoffset: 0%;
+    }
+  }
+
+  .chart-line-animated {
+    animation: chartLineGrow 1.5s ease-out;
+    stroke-dasharray: 100%;
+  }
+
+  /* === CourseList コンポーネントスタイル === */
+  .course-list {
+    @apply list-none p-0 m-0;
+  }
+
+  .course-list-grid {
+    @apply grid gap-6;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+
+  .course-list-list {
+    @apply space-y-4;
+  }
+
+  /* レスポンシブ調整 */
+  @media (max-width: 640px) {
+    .course-list-grid {
+      @apply grid-cols-1 gap-4;
+    }
+
+    .course-list-mobile .course-list-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (min-width: 641px) and (max-width: 768px) {
+    .course-list-grid {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      @apply gap-4;
+    }
+  }
+
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .course-list-grid {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      @apply gap-5;
+    }
+  }
+
+  @media (min-width: 1025px) {
+    .course-list-grid {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      @apply gap-6;
+    }
+  }
+}
